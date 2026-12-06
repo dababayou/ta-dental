@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+
+# bobot model dan citra pasien tidak masuk repositori
+model/*.pt
+contoh/

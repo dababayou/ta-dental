@@ -1,0 +1,36 @@
+{
+  "USE_BG_TRIM": false,
+  "BG_TRIM_FRAC": 0.15,
+  "BG_TRIM_OPEN_PX": 5,
+  "USE_MASK_REFINEMENT": true,
+  "MASK_REFINE_MIN_CORT_PX": 1.5,
+  "MASK_REFINE_MIN_CORT_REL": 0.0,
+  "MASK_REFINE_OPEN_PX": 3,
+  "ALV_MODE": "union",
+  "ALV_UNION_CLOSE_PX": 9,
+  "ALV_UNION_LINK_PX": 6,
+  "ALV_UNION_MIN_FRAG": 0.05,
+  "waktu": "2026-12-02T05:08:07",
+  "bukti": {
+    "IoU_alveolar_periksa_dasar": 0.957,
+    "IoU_alveolar_periksa_baru": 0.957,
+    "terbukti_tanpa_hull": false,
+    "alv_dipaksa": true,
+    "alv_close_px": 9,
+    "bukti_cincin_tidak_utuh_valid_test": {
+      "n": 94,
+      "IoU_hull": 0.932,
+      "latar_%_hull": 4.68,
+      "hilang_%_hull": 2.25,
+      "bias_rasio_hull": -2.58,
+      "IoU_union": 0.946,
+      "latar_%_union": 1.51,
+      "hilang_%_union": 4.03,
+      "bias_rasio_union": -0.56
+    },
+    "terbukti_buang_latar": false,
+    "terbukti_perbaikan_trabekular": true,
+    "kohort_hanya_union": 1,
+    "kohort_hanya_hull": 0
+  }
+}

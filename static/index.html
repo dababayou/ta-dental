@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klasifikasi Kualitas Tulang Alveolar D1-D4</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Klasifikasi Kualitas Tulang Alveolar D1-D4</h1>
+      <p>Segmentasi <i>instance</i> YOLO26n-seg dan regresi logistik ordinal pada irisan CBCT koronal 2D</p>
+    </div>
+    <span class="chip">Prototipe penelitian</span>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Pilih citra</h2>
+        <label id="dropzone" class="dropzone">
+          <input type="file" id="file" accept=".bmp,.png,.jpg,.jpeg,.tif,.tiff,image/*">
+          <span class="dz-main">Seret citra ke sini atau klik untuk memilih</span>
+          <span class="dz-sub">BMP, PNG, JPG, atau TIFF. Satu irisan koronal 2D.</span>
+        </label>
+        <div id="preview" class="preview" hidden>
+          <img id="preview-img" alt="Pratinjau citra">
+          <span id="preview-name"></span>
+        </div>
+        <button id="btn-analisis" class="btn" disabled>Analisis</button>
+      </section>
+
+      <section class="card" id="card-contoh" hidden>
+        <h2>Contoh citra</h2>
+        <p class="muted small">Citra dari dataset penelitian. Model sudah melihat seluruh sesi berlabel saat dilatih, jadi prediksinya bukan uji independen.</p>
+        <div id="contoh" class="contoh-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Model</h2>
+        <dl id="info-model" class="kv"><dt>Status</dt><dd>memuat...</dd></dl>
+        <details>
+          <summary>Kinerja klasifikasi (LOSO)</summary>
+          <table id="info-loso" class="tbl small"></table>
+          <p id="info-loso-sumber" class="muted small"></p>
+        </details>
+        <details>
+          <summary>Pascaproses mask</summary>
+          <dl id="info-mask" class="kv small"></dl>
+        </details>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="kosong" class="card empty">
+        <h2>Alur analisis</h2>
+        <ol class="alur">
+          <li><b>Citra CBCT</b><span>irisan koronal 2D</span></li>
+          <li><b>YOLO26n-seg</b><span>mask Alveolar dan Trabekular</span></li>
+          <li><b>Pascaproses</b><span>gabungan, <i>closing</i> 9 px, perbaikan trabekular</span></li>
+          <li><b>Kortikal</b><span>alveolar dikurangi trabekular</span></li>
+          <li><b>9 ciri</b><span>rasio kortikal, Trab_Rel, 7 tekstur Otsu</span></li>
+          <li><b>Kelas D1-D4</b><span>batas D4 dan regresi logistik ordinal</span></li>
+        </ol>
+        <p class="muted">Pilih citra di panel kiri, lalu tekan <b>Analisis</b>.</p>
+      </div>
+
+      <div id="galat" class="alert error" hidden></div>
+
+      <div id="hasil" hidden>
+        <section class="card">
+          <div class="result-head">
+            <div>
+              <h2 id="h-berkas"></h2>
+              <div id="h-ringkasan" class="ringkasan"></div>
+            </div>
+            <div class="actions">
+              <button id="btn-png" class="btn ghost">Unduh gambar</button>
+              <button id="btn-csv" class="btn ghost">Unduh CSV</button>
+            </div>
+          </div>
+          <div id="pesan"></div>
+          <div class="viewer-wrap">
+            <div id="viewer" class="viewer">
+              <img id="v-citra" alt="Citra asli">
+              <img id="v-akhir" class="ov" alt="">
+              <img id="v-mentah" class="ov" alt="" hidden>
+              <svg id="v-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
+              <div id="v-label" class="v-label"></div>
+            </div>
+            <div class="layers">
+              <h3>Lapisan</h3>
+              <label><input type="checkbox" id="ly-akhir" checked> Mask akhir</label>
+              <label><input type="checkbox" id="ly-kontur" checked> Kontur</label>
+              <label><input type="checkbox" id="ly-label" checked> Nomor objek</label>
+              <label><input type="checkbox" id="ly-mentah"> Mask mentah YOLO</label>
+              <label class="slider">Opasitas mask <input type="range" id="ly-opasitas" min="0" max="100" value="75"></label>
+              <h3>Keterangan</h3>
+              <ul class="legend">
+                <li><i style="background:#ff8c00"></i>Kortikal</li>
+                <li><i style="background:#00dcff"></i>Trabekular</li>
+                <li><i class="line"><b style="background:#ffe14d"></b></i>Kontur alveolar</li>
+                <li><i class="line"><b style="background:#ffffff"></b></i>Kontur trabekular</li>
+                <li class="mentah"><i style="background:#ff40a0"></i>Alveolar mentah</li>
+                <li class="mentah"><i style="background:#4080ff"></i>Trabekular mentah</li>
+              </ul>
+              <p class="muted small" id="h-waktu"></p>
+            </div>
+          </div>
+        </section>
+        <div id="objek-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Prototipe tugas akhir, bukan alat diagnosis klinis. Kelas mengikuti Lekholm dan Zarb (D1-D4).
+    Angka kinerja adalah validasi <i>leave-one-session-out</i> pada 21 sesi.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "nama": "kortikal + Trab_Rel + tekstur pakar (ordinal)",
+  "tipe": "ordinal",
+  "fitur": [
+    "Cortical_Ratio_%",
+    "Trab_Rel",
+    "Tex_Strand_Frac",
+    "Tex_Cover",
+    "Tex_Void_Max",
+    "Tex_Dark_Ratio",
+    "Tex_Dark_Soft",
+    "Tex_Dark_Depth",
+    "Tex_VeryDark_Frac"
+  ],
+  "mu": [
+    45.95965306122448,
+    0.6159575510204083,
+    0.38831000000000027,
+    0.5861144897959184,
+    9.775317755102044,
+    0.6883312244897963,
+    1.008042857142857,
+    0.5570051020408158,
+    0.1531285714285714
+  ],
+  "sd": [
+    7.017232672746702,
+    0.10092830629801353,
+    0.1150955593550522,
+    0.1546361054195236,
+    3.0909067978423765,
+    0.06877928793106322,
+    0.19338711725828092,
+    0.09194498651701599,
+    0.15782913115831587
+  ],
+  "b": [
+    -0.6054089982212998,
+    -1.7153387506042956,
+    -0.9344857193515841,
+    -0.5298499543720745,
+    -0.08416381143306562,
+    0.7236118968875053,
+    -1.1110900103164725,
+    0.57564387473808,
+    1.1923479091282654
+  ],
+  "t1": -3.3096298432433517,
+  "t2": 2.83756786094704,
+  "batas_D4_rasio_kortikal": 33.724999999999994,
+  "sumber": "Reproduksi model akhir Step 14g/20 notebook _26 dari trab_texture_loso.csv (skrip _konteks_buku/skrip/repro_model_akhir.py). final_classifier.json asli _26 hilang. Prediksi LOSO reproduksi sama dengan CSV pada 514/514 objek.",
+  "evaluasi_loso": {
+    "sumber": "Output Step 20b notebook _26 (LOSO 21 sesi, 514 objek; selang 95% bootstrap antarsesi 2.000 kali)",
+    "akurasi_%": [
+      92.218,
+      86.307,
+      96.731
+    ],
+    "balanced_%": [
+      93.874,
+      84.737,
+      97.772
+    ],
+    "macro_F1_%": [
+      93.498,
+      83.788,
+      97.018
+    ],
+    "kappa": [
+      0.874,
+      0.753,
+      0.947
+    ],
+    "kappa_kuadratik": [
+      0.934,
+      0.828,
+      0.975
+    ],
+    "akurasi_D1-D3_%": [
+      91.837,
+      85.636,
+      96.607
+    ],
+    "loso_bersarang_akurasi_%": [
+      89.3,
+      78.34,
+      96.77
+    ],
+    "tebakan_kelas_terbanyak_%": 54.86,
+    "n_objek": 514,
+    "n_sesi": 21
+  }
+}

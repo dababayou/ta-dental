@@ -1,0 +1,9 @@
+# Versi ultralytics sama dengan run final notebook _26.
+# torch CPU: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+ultralytics==8.4.226
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+numpy
+opencv-python
+pillow
