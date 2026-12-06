@@ -1,0 +1,10 @@
+# Paket server (Docker/Render). Versi dikunci sama dengan lingkungan verifikasi lokal 2026-12-06
+# (Python 3.13, torch 2.12.0 CPU, FastAPI 0.141.1, Uvicorn 0.52.4).
+# torch dan torchvision versi CPU dipasang terpisah di Dockerfile dari indeks PyTorch CPU.
+ultralytics==8.4.226
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.32
+numpy==2.3.5
+opencv-python==5.1.0.95
+pillow==12.2.0

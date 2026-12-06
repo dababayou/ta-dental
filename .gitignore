@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 
-# bobot model dan citra pasien tidak masuk repositori
+# bobot model selain best.pt dan citra pasien tidak masuk repositori
 model/*.pt
+!model/best.pt
 contoh/

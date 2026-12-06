@@ -2,7 +2,7 @@
 
 | Berkas | Isi | Masuk git |
 |---|---|---|
-| `best.pt` | Bobot YOLO26n-seg (kelas Alveolar dan Trabekular) | tidak |
+| `best.pt` | Bobot YOLO26n-seg (kelas Alveolar dan Trabekular) | ya (dipakai server deploy) |
 | `final_classifier.json` | Parameter klasifikasi akhir: 9 ciri, mu, sd, bobot b, τ1, τ2, batas D4, dan ringkasan LOSO | ya |
 | `mask_settings.json` | Pengaturan pascaproses mask dari Step 12g notebook _26 | ya |
 

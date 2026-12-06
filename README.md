@@ -36,7 +36,7 @@ python -m venv --system-site-packages .venv
 .venv\Scripts\python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
-Taruh bobot YOLO di `model/best.pt` (lihat `model/README.md`), lalu jalankan:
+Bobot YOLO ada di `model/best.pt` (lihat `model/README.md`). Jalankan:
 
 ```
 .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
@@ -46,6 +46,17 @@ Buka http://127.0.0.1:8000. Cara cepat: klik dua kali `jalankan.bat`.
 
 Citra contoh (opsional): salin beberapa citra ke folder `contoh/`. Folder ini tidak masuk git.
 URL `http://127.0.0.1:8000/?contoh=<nama berkas>` langsung menganalisis satu contoh.
+
+## Deploy (Render, paket gratis)
+
+Server dibangun dari `Dockerfile` (Python 3.13, torch 2.12.0 CPU). Versi paket di `requirements-server.txt`
+dikunci sama dengan lingkungan verifikasi lokal.
+
+1. Di Render: New > Web Service, hubungkan repositori ini, pilih runtime Docker dan instance Free.
+2. Tidak perlu variabel lingkungan tambahan. Port diambil dari variabel `PORT` yang diberikan Render.
+
+Paket gratis Render: 512 MB RAM dan 0,1 CPU. Layanan tidur setelah 15 menit tanpa akses, lalu bangun lagi
+saat diakses (sekitar 1 menit, ditambah waktu memuat model). Citra `contoh/` tidak ikut ke server.
 
 ## Verifikasi terhadap notebook
 
@@ -83,7 +94,7 @@ app/
   visual.py         lapisan PNG dan kontur
   config.py         lokasi berkas model
 model/
-  best.pt           bobot YOLO26n-seg (tidak masuk git)
+  best.pt           bobot YOLO26n-seg (gigi_instance_yolo26-22)
   final_classifier.json
   mask_settings.json
 static/             index.html, style.css, app.js
