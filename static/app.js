@@ -271,7 +271,7 @@ function kartuObjek(o) {
   } else if (o.status === "terlalu_kecil") {
     badge = el("span", { class: "badge na" }, "Tidak diklasifikasi");
     keputusan = el("div", { class: "keputusan" }, el("h4", {}, "Keputusan kelas"),
-      el("p", {}, `Luas alveolar ${fmtInt(o.luas.alveolar)} px di bawah ${fmtInt(info.inferensi.luas_alveolar_min_px)} px. Objek dianggap terpotong dan tidak diklasifikasi, sama dengan evaluasi notebook.`));
+      el("p", {}, `Luas alveolar ${fmtInt(o.luas.alveolar)} px di bawah ${fmtInt(info.inferensi.luas_alveolar_min_px)} px. Objek dianggap terpotong dan tidak diklasifikasi.`));
   } else {
     badge = el("span", { class: "badge na" }, "Kelas tidak tersedia");
     keputusan = el("div", { class: "keputusan" }, el("h4", {}, "Keputusan kelas"),

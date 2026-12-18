@@ -109,8 +109,7 @@ def analisis(img: Image.Image, nama: str) -> dict:
     elif not any(x["status"] == "diklasifikasi" for x in objek):
         pesan.append("Ada deteksi, tetapi tidak ada objek yang dapat diklasifikasi.")
     if any(x["status"] == "terlalu_kecil" for x in objek):
-        pesan.append(f"Objek dengan luas alveolar < {MIN_ALVEOLAR_AREA_PX:,} px dianggap terpotong dan tidak diklasifikasi "
-                     "(sama dengan evaluasi notebook).".replace(",", "."))
+        pesan.append(f"Objek dengan luas alveolar < {MIN_ALVEOLAR_AREA_PX:,} px dianggap terpotong dan tidak diklasifikasi.".replace(",", "."))
     if any(x["status"] == "fitur_tidak_lengkap" for x in objek):
         pesan.append("Sebagian ciri tidak dapat dihitung (trabekular terlalu kecil), sehingga kelas tidak tersedia.")
 
