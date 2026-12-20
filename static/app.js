@@ -322,7 +322,7 @@ function tabelCiri(o) {
       el("h4", {}, "Sembilan ciri dan kontribusinya pada skor z"),
       el("table", { class: "ciri" },
         el("tr", {}, el("th", {}, "Ciri"), el("th", { class: "r" }, "Nilai"), el("th", { class: "r" }, "Terstandar"),
-          el("th", { class: "r" }, "Bobot b"), el("th", { class: "r" }, "b × terstandar"), el("th", {}, "← D1 | D3 →")),
+          el("th", { class: "r" }, "Bobot β"), el("th", { class: "r" }, "β × terstandar"), el("th", {}, "← D1 | D3 →")),
         ...baris,
         el("tr", {}, el("td", { colspan: 4 }, el("b", {}, "Skor z (jumlah kontribusi)")),
           el("td", { class: "r" }, el("b", {}, fmt(o.skor_z, 2))), el("td", {}))),

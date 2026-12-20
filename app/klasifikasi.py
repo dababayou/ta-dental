@@ -20,10 +20,10 @@ NAMA_CIRI = {
     "Cortical_Ratio_%": "Rasio kortikal (%)",
     "Trab_Rel": "Trab_Rel (trabekular / kortikal)",
     "Tex_Strand_Frac": "Fraksi serabut",
-    "Tex_Cover": "Sebaran serabut",
+    "Tex_Cover": "Cakupan serabut",
     "Tex_Void_Max": "Ruang gelap terbesar (px)",
     "Tex_Dark_Ratio": "Rasio gelap / serabut",
-    "Tex_Dark_Soft": "Persentil-10 / jaringan lunak",
+    "Tex_Dark_Soft": "Kegelapan terhadap jaringan lunak",
     "Tex_Dark_Depth": "Kedalaman gelap",
     "Tex_VeryDark_Frac": "Fraksi sangat gelap",
 }
