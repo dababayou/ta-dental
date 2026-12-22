@@ -11,5 +11,9 @@ MASK_SETTINGS = Path(os.environ.get("TA_MASK_SETTINGS", MODEL_DIR / "mask_settin
 CONTOH_DIR = Path(os.environ.get("TA_CONTOH", ROOT / "contoh"))
 STATIC_DIR = ROOT / "static"
 
+# Ukuran satu piksel citra ekspor irisan koronal, menurut aplikasi pembaca citra CBCT.
+# Hanya untuk menampilkan ukuran dalam mm; ciri dan batas luas tetap dihitung dalam piksel.
+UKURAN_PIKSEL_MM = float(os.environ.get("TA_UKURAN_PIKSEL_MM", 0.3))
+
 MAKS_UKURAN_UNGGAH = 20 * 1024 * 1024   # 20 MB
 EKSTENSI_CITRA = {".bmp", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}

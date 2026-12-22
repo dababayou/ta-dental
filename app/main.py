@@ -109,7 +109,9 @@ def analisis(img: Image.Image, nama: str) -> dict:
     elif not any(x["status"] == "diklasifikasi" for x in objek):
         pesan.append("Ada deteksi, tetapi tidak ada objek yang dapat diklasifikasi.")
     if any(x["status"] == "terlalu_kecil" for x in objek):
-        pesan.append(f"Objek dengan luas alveolar < {MIN_ALVEOLAR_AREA_PX:,} px dianggap terpotong dan tidak diklasifikasi.".replace(",", "."))
+        luas_mm2 = MIN_ALVEOLAR_AREA_PX * config.UKURAN_PIKSEL_MM ** 2
+        pesan.append(f"Objek dengan luas alveolar < {MIN_ALVEOLAR_AREA_PX:,} px ({luas_mm2:g} mm²) dianggap terpotong dan tidak "
+                     f"diklasifikasi.".replace(",", "."))
     if any(x["status"] == "fitur_tidak_lengkap" for x in objek):
         pesan.append("Sebagian ciri tidak dapat dihitung (trabekular terlalu kecil), sehingga kelas tidak tersedia.")
 
@@ -148,6 +150,7 @@ def info():
     return {
         "bobot": S["info_bobot"],
         "versi_ultralytics": S["versi_ultralytics"],
+        "ukuran_piksel_mm": config.UKURAN_PIKSEL_MM,
         "inferensi": {"conf": INFER_CONF, "luas_alveolar_min_px": MIN_ALVEOLAR_AREA_PX},
         "pascaproses": {"mode_alveolar": ms.ALV_MODE, "closing_px": ms.ALV_UNION_CLOSE_PX, "jarak_kaitan_px": ms.ALV_UNION_LINK_PX,
                         "serpihan_min": ms.ALV_UNION_MIN_FRAG, "perbaikan_trabekular": ms.USE_MASK_REFINEMENT,

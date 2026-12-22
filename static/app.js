@@ -17,6 +17,17 @@ function fmt(v, d = 2) {
 const fmtInt = (v) => (v === null || v === undefined ? "-" : Number(v).toLocaleString("id-ID"));
 const pct = (v, d = 1) => fmt(100 * v, d) + "%";
 
+// ---------- ukuran fisik (1 piksel = info.ukuran_piksel_mm mm) ----------
+const ukPiksel = () => (info && info.ukuran_piksel_mm) || null;
+function fmtMM(v) {
+  const r = Math.round(v * 10) / 10;
+  return fmt(r, Number.isInteger(r) ? 0 : 1);
+}
+const mm2 = (px) => (ukPiksel() && px !== null && px !== undefined ? fmtMM(px * ukPiksel() ** 2) : "");
+const mm = (px) => (ukPiksel() && px !== null && px !== undefined ? fmtMM(px * ukPiksel()) : "");
+const luasPx = (px) => `${fmtInt(px)} px` + (mm2(px) ? ` (${mm2(px)} mm²)` : "");
+const panjangPx = (px, d = 0) => `${fmt(px, d)} px` + (mm(px) ? ` (${mm(px)} mm)` : "");
+
 function el(tag, attrs = {}, ...anak) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -45,7 +56,8 @@ async function muatInfo() {
     ["MD5 bobot", (b.md5 || "").slice(0, 12)],
     ["Ultralytics", `${info.versi_ultralytics} (latih ${b.versi_ultralytics_latih || "?"})`],
     ["Ambang conf", fmt(info.inferensi.conf, 2)],
-    ["Luas min.", `${fmtInt(info.inferensi.luas_alveolar_min_px)} px`],
+    ["Luas min.", luasPx(info.inferensi.luas_alveolar_min_px)],
+    ["Ukuran piksel", info.ukuran_piksel_mm ? `${fmt(info.ukuran_piksel_mm, 1)} mm (citra ekspor)` : "-"],
     ["Klasifikasi", "Regresi logistik ordinal, 9 ciri"],
     ["τ1, τ2", `${fmt(k.tau1, 4)}; ${fmt(k.tau2, 4)}`],
     ["Batas D4", `rasio kortikal < ${fmt(k.batas_D4_rasio_kortikal, 3)}%`],
@@ -75,12 +87,12 @@ async function muatInfo() {
   const p = info.pascaproses;
   const bm = [
     ["Mode alveolar", p.mode_alveolar === "union" ? "gabungan (union)" : p.mode_alveolar],
-    ["Closing", `${p.closing_px} px`],
-    ["Jarak kaitan", `${p.jarak_kaitan_px} px`],
+    ["Closing", panjangPx(p.closing_px)],
+    ["Jarak kaitan", panjangPx(p.jarak_kaitan_px)],
     ["Serpihan min.", fmt(p.serpihan_min, 2)],
     ["Perbaikan trabekular", p.perbaikan_trabekular ? "aktif" : "mati"],
-    ["Kulit kortikal min.", `${fmt(p.kulit_kortikal_min_px, 1)} px`],
-    ["Opening trabekular", `${p.opening_trabekular_px} px`],
+    ["Kulit kortikal min.", panjangPx(p.kulit_kortikal_min_px, 1)],
+    ["Opening trabekular", panjangPx(p.opening_trabekular_px)],
     ["Sumber", `${p.sumber} (${p.waktu || "?"})`],
   ];
   $("#info-mask").replaceChildren(...bm.flatMap(([a, v]) => [el("dt", {}, a), el("dd", {}, v)]));
@@ -271,7 +283,7 @@ function kartuObjek(o) {
   } else if (o.status === "terlalu_kecil") {
     badge = el("span", { class: "badge na" }, "Tidak diklasifikasi");
     keputusan = el("div", { class: "keputusan" }, el("h4", {}, "Keputusan kelas"),
-      el("p", {}, `Luas alveolar ${fmtInt(o.luas.alveolar)} px di bawah ${fmtInt(info.inferensi.luas_alveolar_min_px)} px. Objek dianggap terpotong dan tidak diklasifikasi.`));
+      el("p", {}, `Luas alveolar ${luasPx(o.luas.alveolar)} di bawah ${luasPx(info.inferensi.luas_alveolar_min_px)}. Objek dianggap terpotong dan tidak diklasifikasi.`));
   } else {
     badge = el("span", { class: "badge na" }, "Kelas tidak tersedia");
     keputusan = el("div", { class: "keputusan" }, el("h4", {}, "Keputusan kelas"),
@@ -281,11 +293,11 @@ function kartuObjek(o) {
   const ukuran = el("div", {},
     el("h4", {}, "Hasil segmentasi"),
     el("table", { class: "ukuran" },
-      el("tr", {}, el("td", {}, "Luas alveolar (mask akhir)"), el("td", {}, `${fmtInt(o.luas.alveolar)} px`)),
-      el("tr", {}, el("td", {}, "Luas kortikal"), el("td", {}, `${fmtInt(o.luas.kortikal)} px`)),
-      el("tr", {}, el("td", {}, "Luas trabekular"), el("td", {}, `${fmtInt(o.luas.trabekular)} px`)),
+      el("tr", {}, el("td", {}, "Luas alveolar (mask akhir)"), el("td", {}, luasPx(o.luas.alveolar))),
+      el("tr", {}, el("td", {}, "Luas kortikal"), el("td", {}, luasPx(o.luas.kortikal))),
+      el("tr", {}, el("td", {}, "Luas trabekular"), el("td", {}, luasPx(o.luas.trabekular))),
       el("tr", {}, el("td", {}, el("b", {}, "Rasio kortikal")), el("td", {}, el("b", {}, `${fmt(r, 2)}%`))),
-      el("tr", {}, el("td", {}, "Luas alveolar mentah YOLO"), el("td", {}, `${fmtInt(o.luas.alveolar_mentah)} px`)),
+      el("tr", {}, el("td", {}, "Luas alveolar mentah YOLO"), el("td", {}, luasPx(o.luas.alveolar_mentah))),
       el("tr", {}, el("td", {}, "Keyakinan deteksi"), el("td", {}, fmt(o.conf, 3))),
       el("tr", {}, el("td", {}, "Mode alveolar"), el("td", {}, o.info.mode_alveolar === "union" ? "gabungan" : "convex hull (cadangan)")),
       el("tr", {}, el("td", {}, "Perbaikan trabekular"), el("td", {}, o.info.perbaikan_trabekular ? "diterapkan" : "tidak")),
@@ -354,10 +366,12 @@ function unduhCSV() {
   if (!hasil) return;
   const fitur = info.pengklasifikasi.fitur.map((f) => f.kode);
   const kol = ["berkas", "objek", "status", "kelas", "aturan", "conf", "luas_alveolar_px", "luas_kortikal_px", "luas_trabekular_px",
+    "luas_alveolar_mm2", "luas_kortikal_mm2", "luas_trabekular_mm2",
     ...fitur, "skor_z", "P_D1", "P_D2", "P_D3", "label_nama_berkas"];
   const q = (v) => (v === null || v === undefined ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
   const baris = hasil.objek.map((o) => [
     hasil.berkas, o.no, o.status, o.kelas, o.aturan, o.conf, o.luas.alveolar, o.luas.kortikal, o.luas.trabekular,
+    ...[o.luas.alveolar, o.luas.kortikal, o.luas.trabekular].map((v) => (ukPiksel() && v !== null && v !== undefined ? +(v * ukPiksel() ** 2).toFixed(2) : "")),
     ...fitur.map((f) => o.ciri[f]), o.skor_z,
     ...(o.probabilitas_ordinal ? ["D1", "D2", "D3"].map((c) => o.probabilitas_ordinal[c]) : ["", "", ""]),
     hasil.label_nama_berkas.join("+"),
