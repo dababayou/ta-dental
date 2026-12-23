@@ -41,12 +41,12 @@
         <h2>Model</h2>
         <dl id="info-model" class="kv"><dt>Status</dt><dd>memuat...</dd></dl>
         <details>
-          <summary>Kinerja klasifikasi (LOSO)</summary>
+          <summary>Kinerja klasifikasi (LOSO, <i>seed</i> 0)</summary>
           <table id="info-loso" class="tbl small"></table>
           <p id="info-loso-sumber" class="muted small"></p>
         </details>
         <details>
-          <summary>Pascaproses mask</summary>
+          <summary><i>Postprocessing mask</i></summary>
           <dl id="info-mask" class="kv small"></dl>
         </details>
       </section>
@@ -58,9 +58,9 @@
         <ol class="alur">
           <li><b>Citra CBCT</b><span>irisan koronal 2D</span></li>
           <li><b>YOLO26n-seg</b><span>mask Alveolar dan Trabekular</span></li>
-          <li><b>Pascaproses</b><span>gabungan, <i>closing</i> 9 px (2,7 mm), perbaikan trabekular</span></li>
+          <li><b><i>Postprocessing</i></b><span>gabungan, <i>closing</i> 9 px (2,7 mm), perbaikan trabekular</span></li>
           <li><b>Kortikal</b><span>alveolar dikurangi trabekular</span></li>
-          <li><b>9 ciri</b><span>rasio kortikal, Trab_Rel, 7 tekstur Otsu</span></li>
+          <li><b>9 fitur</b><span>rasio kortikal, Trab_Rel, 7 tekstur Otsu</span></li>
           <li><b>Kelas D1-D4</b><span>batas D4 dan regresi logistik ordinal</span></li>
         </ol>
         <p class="muted">Pilih citra di panel kiri, lalu tekan <b>Analisis</b>.</p>
@@ -116,7 +116,7 @@
 
   <footer class="foot">
     Prototipe tugas akhir, bukan alat diagnosis klinis. Kelas mengikuti Lekholm dan Zarb (D1-D4).
-    Angka kinerja adalah validasi <i>leave-one-session-out</i> pada 21 sesi.
+    Angka kinerja adalah validasi <i>leave-one-subject-out</i> pada 21 pasien (<i>seed</i> 0).
   </footer>
 
   <script src="/static/app.js"></script>

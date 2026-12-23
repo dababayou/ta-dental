@@ -113,7 +113,7 @@ def analisis(img: Image.Image, nama: str) -> dict:
         pesan.append(f"Objek dengan luas alveolar < {MIN_ALVEOLAR_AREA_PX:,} px ({luas_mm2:g} mm²) dianggap terpotong dan tidak "
                      f"diklasifikasi.".replace(",", "."))
     if any(x["status"] == "fitur_tidak_lengkap" for x in objek):
-        pesan.append("Sebagian ciri tidak dapat dihitung (trabekular terlalu kecil), sehingga kelas tidak tersedia.")
+        pesan.append("Sebagian fitur tidak dapat dihitung (trabekular terlalu kecil), sehingga kelas tidak tersedia.")
 
     hitung = {c: sum(1 for x in objek if x.get("kelas") == c) for c in KELAS}
     return {

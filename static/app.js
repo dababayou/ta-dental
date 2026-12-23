@@ -58,7 +58,7 @@ async function muatInfo() {
     ["Ambang conf", fmt(info.inferensi.conf, 2)],
     ["Luas min.", luasPx(info.inferensi.luas_alveolar_min_px)],
     ["Ukuran piksel", info.ukuran_piksel_mm ? `${fmt(info.ukuran_piksel_mm, 1)} mm (citra ekspor)` : "-"],
-    ["Klasifikasi", "Regresi logistik ordinal, 9 ciri"],
+    ["Klasifikasi", "Regresi logistik ordinal, 9 fitur"],
     ["τ1, τ2", `${fmt(k.tau1, 4)}; ${fmt(k.tau2, 4)}`],
     ["Batas D4", `rasio kortikal < ${fmt(k.batas_D4_rasio_kortikal, 3)}%`],
   ];
@@ -82,7 +82,7 @@ async function muatInfo() {
         el("td", { class: "r num" }, `${fmt(v[1], d)}-${fmt(v[2], d)}`))),
     );
     $("#info-loso-sumber").textContent =
-      `${ev.n_objek} objek, ${ev.n_sesi} sesi. Tebakan kelas terbanyak ${fmt(ev["tebakan_kelas_terbanyak_%"], 2)}%. Sumber: ${ev.sumber}.`;
+      `${ev.n_objek} objek, ${ev.n_sesi} pasien. Tebakan kelas terbanyak ${fmt(ev["tebakan_kelas_terbanyak_%"], 2)}%. Sumber: ${ev.sumber}.`;
   }
   const p = info.pascaproses;
   const bm = [
@@ -174,7 +174,8 @@ function tampilkan(h) {
   $("#h-ringkasan").replaceChildren(...tags);
   $("#pesan").replaceChildren(...h.pesan.map((p) => el("div", { class: "alert info" }, p)));
   const w = h.waktu_ms;
-  $("#h-waktu").textContent = `Waktu: ${fmt(w.total, 0)} ms (inferensi ${fmt(w.inferensi, 0)} ms, pascaproses dan ciri ${fmt(w.pascaproses_ciri, 0)} ms), CPU.`;
+  $("#h-waktu").replaceChildren(`Waktu: ${fmt(w.total, 0)} ms (inferensi ${fmt(w.inferensi, 0)} ms, `, el("i", {}, "postprocessing"),
+    ` dan fitur ${fmt(w.pascaproses_ciri, 0)} ms), CPU.`);
 
   // penampil
   const [W, H] = h.ukuran;
@@ -287,7 +288,7 @@ function kartuObjek(o) {
   } else {
     badge = el("span", { class: "badge na" }, "Kelas tidak tersedia");
     keputusan = el("div", { class: "keputusan" }, el("h4", {}, "Keputusan kelas"),
-      el("p", {}, `Ciri berikut tidak dapat dihitung: ${(o.ciri_kosong || []).join(", ")}. Biasanya karena trabekular terlalu kecil.`));
+      el("p", {}, `Fitur berikut tidak dapat dihitung: ${(o.ciri_kosong || []).join(", ")}. Biasanya karena trabekular terlalu kecil.`));
   }
 
   const ukuran = el("div", {},
@@ -331,9 +332,9 @@ function tabelCiri(o) {
         el("td", {}, bar));
     });
     return el("div", { class: "ciri-wrap" },
-      el("h4", {}, "Sembilan ciri dan kontribusinya pada skor z"),
+      el("h4", {}, "Sembilan fitur dan kontribusinya pada skor z"),
       el("table", { class: "ciri" },
-        el("tr", {}, el("th", {}, "Ciri"), el("th", { class: "r" }, "Nilai"), el("th", { class: "r" }, "Terstandar"),
+        el("tr", {}, el("th", {}, "Fitur"), el("th", { class: "r" }, "Nilai"), el("th", { class: "r" }, "Terstandar"),
           el("th", { class: "r" }, "Bobot β"), el("th", { class: "r" }, "β × terstandar"), el("th", {}, "← D1 | D3 →")),
         ...baris,
         el("tr", {}, el("td", { colspan: 4 }, el("b", {}, "Skor z (jumlah kontribusi)")),
@@ -343,9 +344,9 @@ function tabelCiri(o) {
   }
   // tanpa klasifikasi: tampilkan nilai ciri saja
   return el("div", { class: "ciri-wrap" },
-    el("h4", {}, "Nilai ciri"),
+    el("h4", {}, "Nilai fitur"),
     el("table", { class: "ciri" },
-      el("tr", {}, el("th", {}, "Ciri"), el("th", { class: "r" }, "Nilai")),
+      el("tr", {}, el("th", {}, "Fitur"), el("th", { class: "r" }, "Nilai")),
       ...k.fitur.map((f) => el("tr", {}, el("td", {}, f.nama, el("br"), el("code", {}, f.kode)),
         el("td", { class: "r" }, fmt(o.ciri[f.kode], f.kode === "Cortical_Ratio_%" ? 2 : 4))))));
 }

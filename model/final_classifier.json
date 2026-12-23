@@ -50,7 +50,7 @@
   "batas_D4_rasio_kortikal": 33.724999999999994,
   "sumber": "Reproduksi model akhir Step 14g/20 notebook _26 dari trab_texture_loso.csv (skrip _konteks_buku/skrip/repro_model_akhir.py). final_classifier.json asli _26 hilang. Prediksi LOSO reproduksi sama dengan CSV pada 514/514 objek.",
   "evaluasi_loso": {
-    "sumber": "Output Step 20b notebook _26 (LOSO 21 sesi, 514 objek; selang 95% bootstrap antarsesi 2.000 kali)",
+    "sumber": "Output Step 20b notebook _26 (LOSO 21 pasien, 514 objek; selang 95% bootstrap antarpasien 2.000 kali)",
     "akurasi_%": [
       92.218,
       86.307,
