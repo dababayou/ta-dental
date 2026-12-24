@@ -1,6 +1,6 @@
 # Prototipe Web Klasifikasi Kualitas Tulang Alveolar D1-D4
 
-Prototipe tugas akhir: segmentasi *instance* YOLO26n-seg dan klasifikasi kualitas tulang alveolar
+Prototipe tugas akhir: *instance segmentation* YOLO26n-seg dan klasifikasi kualitas tulang alveolar
 (Lekholm dan Zarb, D1-D4) dari satu irisan CBCT koronal 2D. Pengguna mengunggah citra, lalu aplikasi
 menampilkan kontur segmentasi, kelas per objek, dan nilai yang dipakai untuk menentukan kelas.
 
@@ -12,7 +12,7 @@ Prototipe ini untuk demonstrasi penelitian, bukan alat diagnosis klinis.
 2. Pascaproses mask sesuai `model/mask_settings.json`: alveolar gabungan (*union*), *closing* 9 px (2,7 mm),
    pembagian trabekular antarobjek, dan perbaikan trabekular. Kortikal = alveolar dikurangi trabekular.
 3. Objek dengan luas alveolar < 1.500 px (135 mm²) dianggap terpotong dan tidak diklasifikasi.
-4. Sembilan ciri: rasio kortikal, Trab_Rel, dan 7 ciri tekstur Otsu.
+4. Sembilan fitur: rasio kortikal, Trab_Rel, dan 7 fitur tekstur Otsu.
 5. Kelas: D4 bila rasio kortikal < 33,725%; selain itu regresi logistik ordinal (skor z dibanding τ1 dan τ2).
 
 Kode pipeline (`app/pipeline.py`, `app/klasifikasi.py`) disalin dari notebook run final
@@ -22,13 +22,13 @@ Kode pipeline (`app/pipeline.py`, `app/klasifikasi.py`) disalin dari notebook ru
 
 - Citra dengan lapisan yang bisa dinyalakan atau dimatikan: mask akhir, kontur, nomor objek, dan mask mentah YOLO.
 - Per objek: kelas, aturan yang menentukan kelas (batas D4 atau skor ordinal), skala skor z terhadap τ1 dan τ2,
-  probabilitas model ordinal D1-D3, luas alveolar/kortikal/trabekular, rasio kortikal, dan tabel 9 ciri beserta
+  probabilitas model ordinal D1-D3, luas alveolar/kortikal/trabekular, rasio kortikal, dan tabel 9 fitur beserta
   kontribusinya pada skor z.
 - Ukuran ditampilkan dalam piksel dan mm. Satu piksel citra ekspor = 0,3 mm menurut aplikasi pembaca citra CBCT
   (`UKURAN_PIKSEL_MM` di `app/config.py`, bisa diganti lewat variabel `TA_UKURAN_PIKSEL_MM`). Ciri dan batas luas
   tetap dihitung dalam piksel.
 - Unduh hasil sebagai CSV (satu baris per objek) atau PNG (citra dengan lapisan yang sedang tampil).
-- Panel model: bobot yang dimuat (nama run dan MD5), pengaturan pascaproses, dan kinerja LOSO dari notebook.
+- Panel model: bobot yang dimuat (nama run dan MD5), pengaturan *postprocessing*, dan kinerja LOSO dari notebook.
 
 ## Menjalankan (Windows)
 
@@ -70,11 +70,11 @@ saat diakses (sekitar 1 menit, ditambah waktu memuat model). Citra `contoh/` tid
 .venv\Scripts\python scripts\verifikasi_notebook.py <dental_bone_metrics.csv> <folder citra> ...
 ```
 
-Hasil 2026-12-06 (bobot `gigi_instance_yolo26-22`, CPU, 245 citra lokal: 136 train, 61 valid, 48 test, 21 sesi):
+Hasil 2026-12-06 (bobot `gigi_instance_yolo26-22`, CPU, 245 citra lokal: 136 train, 61 valid, 48 test, 21 pasien):
 
 - jumlah objek sama pada 245 dari 245 citra;
 - luas alveolar, kortikal, dan trabekular identik pada 286 dari 286 objek;
-- kesembilan ciri identik pada 286 dari 286 objek;
+- kesembilan fitur identik pada 286 dari 286 objek;
 - kelas model akhir sama pada 255 dari 255 objek yang diklasifikasi.
 
 Uji fungsi API dan pengukuran waktu (median 224 ms per citra di CPU Intel Core i5-12500H, 48 citra test lokal)
@@ -84,15 +84,15 @@ ada di `_konteks_buku/data/gambar_web/` folder buku (`uji_web.py`, `uji_web_out.
 
 - Parameter pengklasifikasi (`model/final_classifier.json`) adalah hasil reproduksi model akhir Step 14g/20,
   karena `final_classifier.json` asli run _26 hilang. Prediksi LOSO reproduksi sama dengan notebook pada 514/514 objek.
-- Angka kinerja di panel model adalah validasi *leave-one-session-out* (21 sesi, 514 objek) dari output Step 20b.
-- Citra dataset yang diunggah ke prototipe memberi prediksi *in-sample*, karena model akhir dilatih pada semua sesi berlabel.
+- Angka kinerja di panel model adalah validasi *leave-one-subject-out* (21 pasien, 514 objek) dari output Step 20b.
+- Citra dataset yang diunggah ke prototipe memberi prediksi *in-sample*, karena model akhir dilatih pada semua pasien berlabel.
 
 ## Struktur
 
 ```
 app/
   main.py           API FastAPI dan halaman
-  pipeline.py       inferensi YOLO, pascaproses mask, ekstraksi ciri (port Step 11 dan 14)
+  pipeline.py       inferensi YOLO, postprocessing mask, ekstraksi fitur (port Step 11 dan 14)
   klasifikasi.py    batas D4 dan regresi logistik ordinal (port Step 20, versi A)
   visual.py         lapisan PNG dan kontur
   config.py         lokasi berkas model

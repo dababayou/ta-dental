@@ -73,7 +73,7 @@ async function muatInfo() {
       ["Kappa", ev["kappa"], 3, ""],
       ["Kappa kuadratik", ev["kappa_kuadratik"], 3, ""],
       ["Akurasi D1-D3", ev["akurasi_D1-D3_%"], 2, "%"],
-      ["LOSO bersarang", ev["loso_bersarang_akurasi_%"], 2, "%"],
+      ["Nested LOSO", ev["loso_bersarang_akurasi_%"], 2, "%"],
     ];
     $("#info-loso").replaceChildren(
       el("tr", {}, el("th", {}, "Ukuran"), el("th", { class: "r" }, "Nilai"), el("th", { class: "r" }, "Selang 95%")),
