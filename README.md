@@ -9,7 +9,7 @@ Prototipe ini untuk demonstrasi penelitian, bukan alat diagnosis klinis.
 ## Alur
 
 1. YOLO26n-seg memprediksi mask Alveolar dan Trabekular (ambang keyakinan 0,15).
-2. Pascaproses mask sesuai `model/mask_settings.json`: alveolar gabungan (*union*), *closing* 9 px (2,7 mm),
+2. *Postprocessing* mask sesuai `model/mask_settings.json`: alveolar gabungan (*union*), *closing* 9 px (2,7 mm),
    pembagian trabekular antarobjek, dan perbaikan trabekular. Kortikal = alveolar dikurangi trabekular.
 3. Objek dengan luas alveolar < 1.500 px (135 mm²) dianggap terpotong dan tidak diklasifikasi.
 4. Sembilan fitur: rasio kortikal, Trab_Rel, dan 7 fitur tekstur Otsu.
@@ -25,7 +25,7 @@ Kode pipeline (`app/pipeline.py`, `app/klasifikasi.py`) disalin dari notebook ru
   probabilitas model ordinal D1-D3, luas alveolar/kortikal/trabekular, rasio kortikal, dan tabel 9 fitur beserta
   kontribusinya pada skor z.
 - Ukuran ditampilkan dalam piksel dan mm. Satu piksel citra ekspor = 0,3 mm menurut aplikasi pembaca citra CBCT
-  (`UKURAN_PIKSEL_MM` di `app/config.py`, bisa diganti lewat variabel `TA_UKURAN_PIKSEL_MM`). Ciri dan batas luas
+  (`UKURAN_PIKSEL_MM` di `app/config.py`, bisa diganti lewat variabel `TA_UKURAN_PIKSEL_MM`). Fitur dan batas luas
   tetap dihitung dalam piksel.
 - Unduh hasil sebagai CSV (satu baris per objek) atau PNG (citra dengan lapisan yang sedang tampil).
 - Panel model: bobot yang dimuat (nama run dan MD5), pengaturan *postprocessing*, dan kinerja LOSO dari notebook.
