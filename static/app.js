@@ -8,6 +8,7 @@ let berkasDipilih = null;
 let hasil = null;
 let info = null;
 let infoSiap = null;
+let analisisAktif = 0;   // permintaan bisa tumpang tindih (mis. klik ganda pada contoh)
 
 // ---------- format angka Indonesia ----------
 function fmt(v, d = 2) {
@@ -141,7 +142,7 @@ function pasangUnggah() {
 
 async function jalankan(kirim) {
   const btn = $("#btn-analisis");
-  const teks = btn.textContent;
+  analisisAktif++;
   btn.disabled = true;
   btn.replaceChildren(el("span", { class: "spinner" }), "Menganalisis...");
   $("#galat").hidden = true;
@@ -156,8 +157,11 @@ async function jalankan(kirim) {
     $("#galat").textContent = e.message || String(e);
     $("#galat").hidden = false;
   } finally {
-    btn.textContent = teks;
-    btn.disabled = !berkasDipilih;
+    analisisAktif--;
+    if (analisisAktif === 0) {
+      btn.textContent = "Analisis";
+      btn.disabled = !berkasDipilih;
+    }
   }
 }
 
